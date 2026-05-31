@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>library</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fdfdf7;
+            font-family: 'Courier New', 'Georgia', 'Times New Roman', serif;
+            padding: 2rem 1.5rem;
+            color: #111;
+        }
+
+        /* main container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* header — simple, no decoration */
+        .header {
+            border-bottom: 2px solid #111;
+            padding-bottom: 0.75rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: normal;
+            letter-spacing: -0.5px;
+            font-family: 'Georgia', serif;
+        }
+
+        .stats {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: #444;
+            border: 1px solid #ccc;
+            padding: 0.3rem 0.8rem;
+            background: #f5f5ef;
+        }
+
+        .stats span {
+            font-weight: bold;
+            color: #000;
+        }
+
+        /* search — plain */
+        .search-area {
+            margin-bottom: 2rem;
+        }
+
+        #searchInput {
+            width: 100%;
+            max-width: 400px;
+            padding: 0.6rem 0.8rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            background: #fff;
+            border: 1px solid #aaa;
+            border-radius: 0;
+            outline: none;
+        }
+
+        #searchInput:focus {
+            border-color: #000;
+        }
+
+        
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            border-top: 1px solid #e0ddd5;
+            padding-top: 1.5rem;
+        }
+
+        .filter-btn {
+            background: none;
+            border: 1px solid #bbb;
+            padding: 0.3rem 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.75rem;
+            cursor: pointer;
+            color: #333;
+            transition: none;
+        }
+
+        .filter-btn.active {
+            background: #111;
+            color: white;
+            border-color: #111;
+        }
+
+        .filter-btn:hover:not(.active) {
+            background: #eee;
+        }
+
+        
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        
+        .book-card {
+            background: #fff;
+            border: 1px solid #ddd;
+            padding: 1rem;
+            border-left: 4px solid #aaa;
+        }
+
+        .book-title {
+            font-family: 'Georgia', serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            letter-spacing: -0.2px;
+        }
+
+        .book-author {
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            color: #555;
+            margin-bottom: 0.5rem;
+        }
+
+        .book-category {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #777;
+            margin-bottom: 0.9rem;
+            border-bottom: 1px dotted #eee;
+            padding-bottom: 0.3rem;
+            display: inline-block;
+        }
+
+        .status-badge {
+            font-family: 'Courier New', monospace;
+            font-size: 0.7rem;
+            margin-bottom: 0.8rem;
+            color: #2c5e2e;
+        }
+
+        .status-badge.issued {
+            color: #b13e3e;
+        }
+
+        
+        .actions {
+            display: flex;
+            gap: 0.6rem;
+            margin-top: 0.5rem;
+        }
+
+        button {
+            background: none;
+            border: 1px solid #888;
+            padding: 0.35rem 0.9rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.7rem;
+            cursor: pointer;
+            color: #222;
+            transition: none;
+        }
+
+        button:active {
+            background: #eee;
+        }
+
+        button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .issue-btn {
+            border-color: #3a6b3b;
+            color: #2a5a2b;
+        }
+
+        .return-btn {
+            border-color: #8b5a2b;
+            color: #8b5a2b;
+        }
+
+        
+        .log-section {
+            border-top: 2px solid #e2dfd5;
+            padding-top: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .log-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 0.8rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+        }
+
+        .log-list {
+            background: #f8f8f2;
+            border: 1px solid #e0ddd0;
+            padding: 0.7rem;
+            max-height: 160px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+        }
+
+        .log-line {
+            padding: 0.25rem 0;
+            border-bottom: 1px solid #ece8df;
+            color: #2b2b1f;
+        }
+
+        .empty-message {
+            padding: 2rem;
+            text-align: center;
+            color: #999;
+            font-family: 'Courier New', monospace;
+            border: 1px solid #ece8df;
+            background: #fefcf7;
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            h1 { font-size: 1.6rem; }
+            .book-grid { gap: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>library</h1>
+        <div class="stats">
+             total <span id="totalCount">0</span> &nbsp;|&nbsp;
+             issued <span id="issuedCount">0</span> &nbsp;|&nbsp;
+             available <span id="availCount">0</span>
+        </div>
+    </div>
+
+    <div class="search-area">
+        <input type="text" id="searchInput" placeholder="search title / author">
+    </div>
+
+    <div class="filters" id="filtersContainer"></div>
+
+    <div id="booksGrid" class="book-grid"></div>
+
+    <div class="log-section">
+        <div class="log-header">
+            <span>📋 transaction log</span>
+            <span style="font-size:0.7rem;">issue / return</span>
+        </div>
+        <div class="log-list" id="logList">
+            <div class="log-line">> library ready</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const bookData = [
+        { id: 1, title: "The Midnight Library", author: "Matt Haig", category: "Fiction", status: "available" },
+        { id: 2, title: "Atomic Habits", author: "James Clear", category: "Self-Help", status: "available" },
+        { id: 3, title: "Dune", author: "Frank Herbert", category: "Sci-Fi", status: "available" },
+        { id: 4, title: "Clean Code", author: "Robert C. Martin", category: "Programming", status: "available" },
+        { id: 5, title: "Becoming", author: "Michelle Obama", category: "Biography", status: "available" },
+        { id: 6, title: "Project Hail Mary", author: "Andy Weir", category: "Sci-Fi", status: "available" },
+        { id: 7, title: "The Pragmatic Programmer", author: "David Thomas", category: "Programming", status: "available" },
+        { id: 8, title: "You Don't Know JS", author: "Kyle Simpson", category: "Programming", status: "available" },
+        { id: 9, title: "The Alchemist", author: "Paulo Coelho", category: "Fiction", status: "available" },
+        { id: 10, title: "Introduction to Algorithms", author: "Cormen et al.", category: "Programming", status: "available" },
+        { id: 11, title: "Educated", author: "Tara Westover", category: "Biography", status: "available" },
+        { id: 12, title: "Deep Work", author: "Cal Newport", category: "Self-Help", status: "available" },
+        { id: 13, title: "Python Crash Course", author: "Eric Matthes", category: "Programming", status: "available" },
+        { id: 14, title: "JavaScript: The Good Parts", author: "Douglas Crockford", category: "Programming", status: "available" },
+        { id: 15, title: "The Rust Programming Language", author: "Steve Klabnik", category: "Programming", status: "available" },
+        { id: 16, title: "Design Patterns", author: "Erich Gamma", category: "Programming", status: "available" },
+        { id: 17, title: "Eloquent JavaScript", author: "Marijn Haverbeke", category: "Programming", status: "available" },
+        { id: 18, title: "Cracking the Coding Interview", author: "Gayle McDowell", category: "Programming", status: "available" },
+        { id: 19, title: "The Go Programming Language", author: "Alan Donovan", category: "Programming", status: "available" },
+        { id: 20, title: "Effective Java", author: "Joshua Bloch", category: "Programming", status: "available" },
+        { id: 21, title: "Structure and Interpretation", author: "Abelson & Sussman", category: "Programming", status: "available" },
+        { id: 22, title: "Code Complete", author: "Steve McConnell", category: "Programming", status: "available" }
+    ];
+
+    let library = bookData.map(b => ({ ...b }));
+    let activeCategory = "ALL";
+    let searchKeyword = "";
+
+    const searchInput = document.getElementById('searchInput');
+    const booksGrid = document.getElementById('booksGrid');
+    const filtersContainer = document.getElementById('filtersContainer');
+    const logList = document.getElementById('logList');
+
+    function addLog(message, isError = false) {
+        const logDiv = document.createElement('div');
+        logDiv.className = 'log-line';
+        const time = new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' });
+        logDiv.textContent = `${time} — ${isError ? '⚠️ ' : '✓ '}${message}`;
+        logList.prepend(logDiv);
+        if (logList.children.length > 22) logList.removeChild(logList.lastChild);
+    }
+
+    function updateStats() {
+        const total = library.length;
+        const issued = library.filter(b => b.status === 'issued').length;
+        const available = total - issued;
+        document.getElementById('totalCount').innerText = total;
+        document.getElementById('issuedCount').innerText = issued;
+        document.getElementById('availCount').innerText = available;
+    }
+
+    function issueBook(id) {
+        const book = library.find(b => b.id === id);
+        if (!book || book.status !== 'available') {
+            if (book) addLog(`"${book.title}" is not available`, true);
+            return;
+        }
+        book.status = 'issued';
+        addLog(`issued: ${book.title} by ${book.author}`);
+        updateStats();
+        renderBooks();
+    }
+
+    function returnBook(id) {
+        const book = library.find(b => b.id === id);
+        if (!book || book.status !== 'issued') {
+            if (book) addLog(`"${book.title}" was not issued`, true);
+            return;
+        }
+        book.status = 'available';
+        addLog(`returned: ${book.title}`);
+        updateStats();
+        renderBooks();
+    }
+
+    function getFilteredBooks() {
+        let filtered = library;
+        if (activeCategory !== "ALL") {
+            filtered = filtered.filter(b => b.category === activeCategory);
+        }
+        if (searchKeyword.trim() !== "") {
+            const kw = searchKeyword.toLowerCase();
+            filtered = filtered.filter(b =>
+                b.title.toLowerCase().includes(kw) ||
+                b.author.toLowerCase().includes(kw)
+            );
+        }
+        return filtered;
+    }
+
+    function renderBooks() {
+        const filtered = getFilteredBooks();
+        if (filtered.length === 0) {
+            booksGrid.innerHTML = '<div class="empty-message">no books match</div>';
+            return;
+        }
+
+        let html = '';
+        for (const book of filtered) {
+            const isIssued = book.status === 'issued';
+            html += `
+                <div class="book-card">
+                    <div class="book-title">${escapeHtml(book.title)}</div>
+                    <div class="book-author">${escapeHtml(book.author)}</div>
+                    <div class="book-category">${escapeHtml(book.category)}</div>
+                    <div class="status-badge ${isIssued ? 'issued' : ''}">${isIssued ? '✖ issued' : '✓ available'}</div>
+                    <div class="actions">
+                        <button class="issue-btn" data-id="${book.id}" data-action="issue" ${isIssued ? 'disabled' : ''}>issue</button>
+                        <button class="return-btn" data-id="${book.id}" data-action="return" ${!isIssued ? 'disabled' : ''}>return</button>
+                    </div>
+                </div>
+            `;
+        }
+        booksGrid.innerHTML = html;
+
+        
+        document.querySelectorAll('.issue-btn').forEach(btn => {
+            if (!btn.disabled) {
+                btn.addEventListener('click', (e) => {
+                    const id = parseInt(btn.getAttribute('data-id'));
+                    issueBook(id);
+                });
+            }
+        });
+        document.querySelectorAll('.return-btn').forEach(btn => {
+            if (!btn.disabled) {
+                btn.addEventListener('click', (e) => {
+                    const id = parseInt(btn.getAttribute('data-id'));
+                    returnBook(id);
+                });
+            }
+        });
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function buildFilters() {
+        const categories = [...new Set(library.map(b => b.category))].sort();
+        let filterHtml = `<button class="filter-btn active" data-cat="ALL">ALL</button>`;
+        categories.forEach(cat => {
+            filterHtml += `<button class="filter-btn" data-cat="${cat}">${cat}</button>`;
+        });
+        filtersContainer.innerHTML = filterHtml;
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeCategory = btn.getAttribute('data-cat');
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderBooks();
+            });
+        });
+    }
+
+
+    searchInput.addEventListener('input', (e) => {
+        searchKeyword = e.target.value;
+        renderBooks();
+    });
+
+    function init() {
+        buildFilters();
+        updateStats();
+        renderBooks();
+        addLog('library ready — issue & return books');
+    }
+
+    init();
+</script>
+</body>
+</html>
