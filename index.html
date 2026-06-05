@@ -2,284 +2,337 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>library</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title> My Library</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            image-rendering: crisp-edges;
+            image-rendering: pixelated;
         }
 
         body {
-            background: #fdfdf7;
-            font-family: 'Courier New', 'Georgia', 'Times New Roman', serif;
-            padding: 2rem 1.5rem;
-            color: #111;
+            background: #2d211a;
+            background-image: repeating-linear-gradient(0deg, #3e2c22 1px, #2d211a 2px, #2d211a 10px);
+            font-family: 'VT323', monospace;
+            color: #fdebbc;
+            padding: 1.5rem;
+            position: relative;
+            min-height: 100vh;
         }
 
-        /* main container */
-        .container {
-            max-width: 1400px;
+        .pixel-container {
+            max-width: 1300px;
             margin: 0 auto;
+            position: relative;
+            z-index: 2;
         }
 
-        /* header — simple, no decoration */
-        .header {
-            border-bottom: 2px solid #111;
-            padding-bottom: 0.75rem;
-            margin-bottom: 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        h1 {
-            font-size: 2.2rem;
-            font-weight: normal;
-            letter-spacing: -0.5px;
-            font-family: 'Georgia', serif;
-        }
-
-        .stats {
-            font-family: 'Courier New', monospace;
-            font-size: 0.85rem;
-            color: #444;
-            border: 1px solid #ccc;
-            padding: 0.3rem 0.8rem;
-            background: #f5f5ef;
-        }
-
-        .stats span {
-            font-weight: bold;
-            color: #000;
-        }
-
-        /* search — plain */
-        .search-area {
-            margin-bottom: 2rem;
-        }
-
-        #searchInput {
+    
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
             width: 100%;
-            max-width: 400px;
-            padding: 0.6rem 0.8rem;
-            font-family: 'Courier New', monospace;
-            font-size: 0.9rem;
-            background: #fff;
-            border: 1px solid #aaa;
-            border-radius: 0;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-modal {
+            background: #1f1812;
+            border: 5px solid #e8b07a;
+            padding: 2rem 1.8rem;
+            width: 90%;
+            max-width: 440px;
+            box-shadow: 12px 12px 0 #0a0604;
+            text-align: center;
+        }
+        .login-modal h2 {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 1.1rem;
+            color: #ffcf9a;
+            margin-bottom: 1.5rem;
+        }
+        .pixel-input-group {
+            margin-bottom: 1.2rem;
+            text-align: left;
+        }
+        .pixel-input-group label {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.55rem;
+            display: block;
+            margin-bottom: 0.4rem;
+            color: #f5bc8c;
+        }
+        .pixel-input-group input {
+            width: 100%;
+            background: #0f0b08;
+            border: 2px solid #c98448;
+            padding: 0.7rem;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.6rem;
+            color: #ffe0b5;
             outline: none;
         }
-
-        #searchInput:focus {
-            border-color: #000;
-        }
-
-        
-        .filters {
+        .login-buttons {
             display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 2rem;
-            border-top: 1px solid #e0ddd5;
-            padding-top: 1.5rem;
+            gap: 12px;
+            margin: 1.5rem 0 0.8rem;
         }
-
-        .filter-btn {
-            background: none;
-            border: 1px solid #bbb;
-            padding: 0.3rem 1rem;
-            font-family: 'Courier New', monospace;
-            font-size: 0.75rem;
+        .btn-pixel-login {
+            flex: 1;
+            background: #302418;
+            border: 2px solid #c98448;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.6rem;
+            padding: 0.7rem 0;
+            color: #ffdfaf;
             cursor: pointer;
-            color: #333;
-            transition: none;
+            transition: 0.05s linear;
+            box-shadow: 3px 3px 0 #080502;
         }
-
-        .filter-btn.active {
-            background: #111;
-            color: white;
-            border-color: #111;
+        .btn-pixel-login:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 #000;
         }
-
-        .filter-btn:hover:not(.active) {
-            background: #eee;
+        .error-msg {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.5rem;
+            color: #ffaa77;
+            background: #2e1a0e;
+            padding: 0.5rem;
+            margin-top: 0.8rem;
         }
-
-        
-        .book-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1.2rem;
-            margin-bottom: 2.5rem;
-        }
-
-        
-        .book-card {
-            background: #fff;
-            border: 1px solid #ddd;
-            padding: 1rem;
-            border-left: 4px solid #aaa;
-        }
-
-        .book-title {
-            font-family: 'Georgia', serif;
-            font-size: 1.15rem;
-            font-weight: 600;
-            margin-bottom: 0.4rem;
-            letter-spacing: -0.2px;
-        }
-
-        .book-author {
-            font-family: 'Courier New', monospace;
-            font-size: 0.8rem;
-            color: #555;
-            margin-bottom: 0.5rem;
-        }
-
-        .book-category {
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: #777;
-            margin-bottom: 0.9rem;
-            border-bottom: 1px dotted #eee;
-            padding-bottom: 0.3rem;
-            display: inline-block;
-        }
-
-        .status-badge {
-            font-family: 'Courier New', monospace;
-            font-size: 0.7rem;
-            margin-bottom: 0.8rem;
-            color: #2c5e2e;
-        }
-
-        .status-badge.issued {
-            color: #b13e3e;
-        }
-
-        
-        .actions {
-            display: flex;
-            gap: 0.6rem;
-            margin-top: 0.5rem;
-        }
-
-        button {
-            background: none;
-            border: 1px solid #888;
-            padding: 0.35rem 0.9rem;
-            font-family: 'Courier New', monospace;
-            font-size: 0.7rem;
-            cursor: pointer;
-            color: #222;
-            transition: none;
-        }
-
-        button:active {
-            background: #eee;
-        }
-
-        button:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
-
-        .issue-btn {
-            border-color: #3a6b3b;
-            color: #2a5a2b;
-        }
-
-        .return-btn {
-            border-color: #8b5a2b;
-            color: #8b5a2b;
-        }
-
-        
-        .log-section {
-            border-top: 2px solid #e2dfd5;
-            padding-top: 1.2rem;
-            margin-top: 1rem;
-        }
-
-        .log-header {
+        .top-bar {
             display: flex;
             justify-content: space-between;
-            align-items: baseline;
+            align-items: center;
+            margin-bottom: 1rem;
             flex-wrap: wrap;
+            gap: 10px;
+        }
+        .user-greeting {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.55rem;
+            background: #2c2019;
+            padding: 0.4rem 1rem;
+            border: 1px solid #b87a48;
+            color: #fad39c;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-logout {
+            background: #2c2019;
+            border: 2px solid #b87a48;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.5rem;
+            padding: 0.5rem 1rem;
+            color: #ffdead;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 3px 3px 0 #0a0603;
+        }
+        .admin-badge {
+            background: #825e3f;
+            display: inline-block;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.45rem;
+            padding: 0.2rem 0.6rem;
+            margin-left: 8px;
+            color: #ffddb0;
+        }
+        .boba-pixel-header { text-align: center; margin-bottom: 2rem; }
+        .pixel-title-box { display: inline-flex; align-items: center; gap: 12px; background: #1f1812; border: 4px solid #f5bc8c; padding: 0.6rem 1.8rem; box-shadow: 8px 8px 0 #0e0a07; }
+        .pixel-title-box h1 { font-family: 'Press Start 2P', monospace; font-size: 1.2rem; background: linear-gradient(135deg, #ffcf9a, #ffb072); background-clip: text; -webkit-background-clip: text; color: transparent; }
+        .pixel-sub { font-family: 'Press Start 2P', monospace; font-size: 0.55rem; background: #1f1812; display: inline-block; padding: 0.5rem 1rem; margin-top: 12px; border: 2px solid #c98f5a; color: #ffcf94; }
+        .pixel-search-area { display: flex; justify-content: center; margin-bottom: 2rem; }
+        .pixel-search-box { background: #0f0b08; border: 3px solid #e9b47c; padding: 0.2rem 0.2rem 0.2rem 1rem; display: flex; align-items: center; width: 100%; max-width: 500px; box-shadow: 6px 6px 0 #000000; }
+        #searchInput { background: transparent; border: none; font-family: 'Press Start 2P', monospace; font-size: 0.7rem; padding: 0.8rem 0.5rem; color: #ffe0b5; outline: none; width: 100%; }
+        .pixel-cats { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; margin-bottom: 2rem; }
+        .pixel-chip-cute { background: #1f1812; border: 2px solid #d9a16e; padding: 0.5rem 1.2rem; font-family: 'Press Start 2P', monospace; font-size: 0.6rem; cursor: pointer; color: #fad39c; box-shadow: 3px 3px 0 #050302; display: inline-flex; align-items: center; gap: 6px; }
+        .pixel-chip-cute.active { background: #cb8b52; color: #211710; border-color: #ffdeae; transform: translate(2px, 2px); box-shadow: none; }
+        
+        /* Two column layout for user borrowings */
+        .library-two-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+        .borrowings-panel {
+            background: #1f1812;
+            border: 3px solid #e8b07a;
+            padding: 1rem;
+            box-shadow: 6px 6px 0 #080604;
+            margin-bottom: 0.5rem;
+        }
+        .borrowings-header {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.7rem;
+            color: #ffdead;
+            border-bottom: 2px dashed #c2824a;
+            padding-bottom: 0.5rem;
             margin-bottom: 0.8rem;
-            font-family: 'Courier New', monospace;
-            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
-
-        .log-list {
-            background: #f8f8f2;
-            border: 1px solid #e0ddd0;
-            padding: 0.7rem;
-            max-height: 160px;
+        .borrowed-list {
+            max-height: 180px;
             overflow-y: auto;
-            font-family: 'Courier New', monospace;
-            font-size: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
-
-        .log-line {
-            padding: 0.25rem 0;
-            border-bottom: 1px solid #ece8df;
-            color: #2b2b1f;
+        .borrowed-item {
+            background: #2a2019;
+            border-left: 6px solid #ffbc7a;
+            padding: 0.5rem 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            font-family: 'VT323', monospace;
+            font-size: 1rem;
         }
-
-        .empty-message {
-            padding: 2rem;
+        .borrowed-title {
+            font-weight: bold;
+            color: #ffdead;
+        }
+        .return-borrowed-btn {
+            background: #4f3422;
+            border: 1px solid #e8b07a;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.45rem;
+            padding: 0.3rem 0.7rem;
+            cursor: pointer;
+            color: #ffefc0;
+        }
+        .empty-borrowed {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.5rem;
+            color: #b88a5a;
             text-align: center;
-            color: #999;
-            font-family: 'Courier New', monospace;
-            border: 1px solid #ece8df;
-            background: #fefcf7;
+            padding: 1rem;
         }
-
-        @media (max-width: 600px) {
-            body { padding: 1rem; }
-            h1 { font-size: 1.6rem; }
-            .book-grid { gap: 0.8rem; }
+        .pixel-grid-boba { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.8rem; margin-bottom: 2rem; }
+        .pixel-card-boba { background: #1f1812; border: 3px solid #e8b07a; display: flex; flex-direction: column; box-shadow: 7px 7px 0 #080604; transition: 0.08s linear; }
+        .pixel-card-boba:hover { transform: translate(-2px, -2px); box-shadow: 11px 11px 0 #050302; }
+        .pixel-cover-text { height: 180px; background: linear-gradient(135deg, #2c2418, #1f1812); border-bottom: 3px solid #c2824a; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 1rem; position: relative; }
+        .book-icon-large { font-size: 3.5rem; color: #e8b07a; margin-bottom: 8px; filter: drop-shadow(2px 2px 0 #4a2e1a); }
+        .cover-title-preview { font-family: 'Press Start 2P', monospace; font-size: 0.55rem; color: #ffdeae; background: #00000066; padding: 0.2rem 0.6rem; border-radius: 2px; max-width: 90%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+        .pixel-status { position: absolute; bottom: 8px; right: 8px; background: #000000bb; padding: 4px 8px; font-family: 'Press Start 2P', monospace; font-size: 0.5rem; color: #ffeca2; border: 1px solid #ffb167; }
+        .pixel-info { padding: 0.8rem 0.8rem 0.5rem; }
+        .pixel-title { font-family: 'Press Start 2P', monospace; font-size: 0.65rem; line-height: 1.3; color: #ffdead; margin-bottom: 5px; }
+        .pixel-author { font-family: 'VT323', monospace; font-size: 1rem; color: #ddb582; display: flex; align-items: center; gap: 5px; margin: 4px 0; }
+        .pixel-category { display: inline-block; font-family: 'Press Start 2P', monospace; font-size: 0.5rem; background: #2e221b; padding: 0.25rem 0.6rem; color: #f7ca92; border: 1px solid #b5733e; margin-top: 6px; }
+        .pixel-actions { display: flex; gap: 10px; padding: 0.6rem 0.8rem 1rem; border-top: 2px solid #9b6a3e; }
+        .btn-pixel-kawaii { flex: 1; border: none; background: #302418; font-family: 'Press Start 2P', monospace; font-size: 0.55rem; padding: 0.6rem 0; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; color: #ffdfaf; border: 2px solid #c98448; box-shadow: 3px 3px 0 #080502; transition: 0.05s linear; }
+        .btn-issue-pix { background: #4f3422; }
+        .btn-return-pix { background: #5a3b26; }
+        .btn-pixel-kawaii:active:not(.disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #000; }
+        .disabled { opacity: 0.5; cursor: not-allowed; filter: grayscale(0.2); pointer-events: none; }
+        .pixel-log-panel { background: #130f0b; border: 3px solid #cf9462; padding: 1rem 1.2rem; margin-top: 1rem; box-shadow: 6px 6px 0 #030201; }
+        .log-panel-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; border-bottom: 2px dotted #ba7f4b; padding-bottom: 0.4rem; margin-bottom: 0.6rem; }
+        .log-panel-header h3 { font-family: 'Press Start 2P', monospace; font-size: 0.75rem; color: #f9ca92; }
+        .pixel-stats-box { display: flex; gap: 1rem; font-family: 'Press Start 2P', monospace; font-size: 0.55rem; background: #211a14; padding: 0.3rem 0.8rem; border: 1px solid #c0854b; }
+        .pixel-log-list { max-height: 130px; overflow-y: auto; font-family: 'VT323', monospace; font-size: 1rem; background: #0d0906; padding: 0.5rem; border: 1px solid #b27643; color: #efdba8; }
+        .log-line-pixel { padding: 0.25rem 0; border-bottom: 1px dashed #5c3f2a; display: flex; gap: 7px; }
+        
+        
+        .admin-dashboard {
+            background: #2a1f18;
+            border: 3px solid #d9a16e;
+            margin-bottom: 1.8rem;
+            padding: 1rem;
+            box-shadow: 5px 5px 0 #0a0604;
         }
+        .admin-section-title {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.65rem;
+            color: #ffcf7a;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-left: 8px solid #e8b07a;
+            padding-left: 10px;
+        }
+        .admin-form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: flex-end;
+            margin-bottom: 1rem;
+        }
+        .admin-field {
+            flex: 1;
+            min-width: 140px;
+        }
+        .admin-field label {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.45rem;
+            display: block;
+            margin-bottom: 4px;
+            color: #e8b88a;
+        }
+        .admin-field input, .admin-field select {
+            width: 100%;
+            background: #0f0b08;
+            border: 2px solid #b87a48;
+            padding: 0.5rem;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.5rem;
+            color: #ffdead;
+        }
+        .admin-btn {
+            background: #4f3422;
+            border: 2px solid #e8b07a;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.5rem;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            color: #ffefc0;
+            box-shadow: 3px 3px 0 #000;
+        }
+        .admin-btn:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 #000; }
+        .book-management-list {
+            margin-top: 0.5rem;
+            max-height: 240px;
+            overflow-y: auto;
+            background: #1c1410;
+            border: 1px solid #a56e3e;
+            padding: 0.5rem;
+        }
+        .admin-book-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #2a201b;
+            padding: 0.4rem 0.6rem;
+            margin-bottom: 5px;
+            font-family: 'VT323', monospace;
+            font-size: 0.9rem;
+            border-left: 4px solid #c98448;
+        }
+        @media (max-width: 700px) { body { padding: 0.8rem; } .pixel-title-box h1 { font-size: 0.7rem; } }
     </style>
 </head>
 <body>
-<div class="container">
-    <div class="header">
-        <h1>library</h1>
-        <div class="stats">
-             total <span id="totalCount">0</span> &nbsp;|&nbsp;
-             issued <span id="issuedCount">0</span> &nbsp;|&nbsp;
-             available <span id="availCount">0</span>
-        </div>
-    </div>
-
-    <div class="search-area">
-        <input type="text" id="searchInput" placeholder="search title / author">
-    </div>
-
-    <div class="filters" id="filtersContainer"></div>
-
-    <div id="booksGrid" class="book-grid"></div>
-
-    <div class="log-section">
-        <div class="log-header">
-            <span>📋 transaction log</span>
-            <span style="font-size:0.7rem;">issue / return</span>
-        </div>
-        <div class="log-list" id="logList">
-            <div class="log-line">> library ready</div>
-        </div>
-    </div>
-</div>
+<div class="pixel-container" id="appRoot"></div>
 
 <script>
-    const bookData = [
+    const seedBooks = [
         { id: 1, title: "The Midnight Library", author: "Matt Haig", category: "Fiction", status: "available" },
         { id: 2, title: "Atomic Habits", author: "James Clear", category: "Self-Help", status: "available" },
         { id: 3, title: "Dune", author: "Frank Herbert", category: "Sci-Fi", status: "available" },
@@ -304,157 +357,288 @@
         { id: 22, title: "Code Complete", author: "Steve McConnell", category: "Programming", status: "available" }
     ];
 
-    let library = bookData.map(b => ({ ...b }));
+    let library = [];
+    let currentUser = null;        // { username, role, borrowedBooks: [bookId] }
+    let nextBookId = 23;
     let activeCategory = "ALL";
     let searchKeyword = "";
+    
+    // DOM refs
+    let gridContainer, catsContainer, totalSpan, issuedSpan, availSpan, logContainer, searchInput, borrowedContainer;
 
-    const searchInput = document.getElementById('searchInput');
-    const booksGrid = document.getElementById('booksGrid');
-    const filtersContainer = document.getElementById('filtersContainer');
-    const logList = document.getElementById('logList');
-
-    function addLog(message, isError = false) {
+    function addPixelLog(msg, isError = false) {
+        if (!logContainer) return;
         const logDiv = document.createElement('div');
-        logDiv.className = 'log-line';
-        const time = new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' });
-        logDiv.textContent = `${time} — ${isError ? '⚠️ ' : '✓ '}${message}`;
-        logList.prepend(logDiv);
-        if (logList.children.length > 22) logList.removeChild(logList.lastChild);
+        logDiv.className = 'log-line-pixel';
+        logDiv.innerHTML = `<i class="fas ${isError ? 'fa-exclamation-triangle' : 'fa-check-circle'}"></i> ${new Date().toLocaleTimeString()} — ${isError ? '⚠️' : '🧋'} ${msg}`;
+        logDiv.style.color = isError ? '#ffb78c' : '#fbdfb0';
+        logContainer.prepend(logDiv);
+        while(logContainer.children.length > 22) logContainer.removeChild(logContainer.lastChild);
     }
 
-    function updateStats() {
+    function updateStatsUI() {
+        if (!totalSpan) return;
         const total = library.length;
         const issued = library.filter(b => b.status === 'issued').length;
-        const available = total - issued;
-        document.getElementById('totalCount').innerText = total;
-        document.getElementById('issuedCount').innerText = issued;
-        document.getElementById('availCount').innerText = available;
-    }
-
-    function issueBook(id) {
-        const book = library.find(b => b.id === id);
-        if (!book || book.status !== 'available') {
-            if (book) addLog(`"${book.title}" is not available`, true);
-            return;
-        }
-        book.status = 'issued';
-        addLog(`issued: ${book.title} by ${book.author}`);
-        updateStats();
-        renderBooks();
-    }
-
-    function returnBook(id) {
-        const book = library.find(b => b.id === id);
-        if (!book || book.status !== 'issued') {
-            if (book) addLog(`"${book.title}" was not issued`, true);
-            return;
-        }
-        book.status = 'available';
-        addLog(`returned: ${book.title}`);
-        updateStats();
-        renderBooks();
+        totalSpan.innerText = total;
+        issuedSpan.innerText = issued;
+        availSpan.innerText = total - issued;
     }
 
     function getFilteredBooks() {
-        let filtered = library;
-        if (activeCategory !== "ALL") {
-            filtered = filtered.filter(b => b.category === activeCategory);
-        }
-        if (searchKeyword.trim() !== "") {
+        let filtered = [...library];
+        if (activeCategory !== "ALL") filtered = filtered.filter(b => b.category === activeCategory);
+        if (searchKeyword.trim()) {
             const kw = searchKeyword.toLowerCase();
-            filtered = filtered.filter(b =>
-                b.title.toLowerCase().includes(kw) ||
-                b.author.toLowerCase().includes(kw)
-            );
+            filtered = filtered.filter(b => b.title.toLowerCase().includes(kw) || b.author.toLowerCase().includes(kw) || b.category.toLowerCase().includes(kw));
         }
         return filtered;
     }
 
-    function renderBooks() {
-        const filtered = getFilteredBooks();
-        if (filtered.length === 0) {
-            booksGrid.innerHTML = '<div class="empty-message">no books match</div>';
+    function getCategoryIcon(cat) {
+        const map = { "Programming":"fa-code", "Sci-Fi":"fa-rocket", "Self-Help":"fa-heart", "Biography":"fa-user", "Fiction":"fa-book-open" };
+        return map[cat] || "fa-book";
+    }
+
+    function escapeHtml(str) { return str.replace(/[&<>]/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[m])); }
+
+    // --- USER BORROWING LOGIC (per user tracking) ---
+    function isBookBorrowedByUser(bookId) {
+        return currentUser && currentUser.borrowedBooks && currentUser.borrowedBooks.includes(bookId);
+    }
+
+    function issueBookForUser(bookId) {
+        if (!currentUser) return;
+        const book = library.find(b => b.id === bookId);
+        if (!book) return;
+        if (book.status !== 'available') {
+            addPixelLog(`❌ "${book.title}" is not available`, true);
             return;
         }
+        if (isBookBorrowedByUser(bookId)) {
+            addPixelLog(`⚠️ You already borrowed "${book.title}"`, true);
+            return;
+        }
+        book.status = 'issued';
+        if (!currentUser.borrowedBooks) currentUser.borrowedBooks = [];
+        currentUser.borrowedBooks.push(bookId);
+        addPixelLog(`📖 ISSUED: "${book.title}" to ${currentUser.username} ✨`);
+        updateStatsUI();
+        renderBooksGrid();
+        renderBorrowingsPanel();
+        rebuildCategoryChips();
+    }
 
-        let html = '';
-        for (const book of filtered) {
-            const isIssued = book.status === 'issued';
+    function returnBookForUser(bookId) {
+        if (!currentUser) return;
+        const book = library.find(b => b.id === bookId);
+        if (!book) return;
+        if (!isBookBorrowedByUser(bookId)) {
+            addPixelLog(`⚠️ "${book.title}" is not in your borrowed list`, true);
+            return;
+        }
+        book.status = 'available';
+        currentUser.borrowedBooks = currentUser.borrowedBooks.filter(id => id !== bookId);
+        addPixelLog(`🍃 RETURNED: "${book.title}" — thank you!`);
+        updateStatsUI();
+        renderBooksGrid();
+        renderBorrowingsPanel();
+        rebuildCategoryChips();
+    }
+
+    function renderBorrowingsPanel() {
+        if (!borrowedContainer) return;
+        if (!currentUser || currentUser.role !== 'user') {
+            borrowedContainer.innerHTML = '';
+            return;
+        }
+        const borrowedIds = currentUser.borrowedBooks || [];
+        const borrowedBooks = borrowedIds.map(id => library.find(b => b.id === id)).filter(b => b);
+        if (borrowedBooks.length === 0) {
+            borrowedContainer.innerHTML = `<div class="empty-borrowed"><i class="fas fa-book-open"></i> 📭 You haven't borrowed any book yet.<br>Browse and click ISSUE!</div>`;
+            return;
+        }
+        let html = `<div class="borrowed-list">`;
+        borrowedBooks.forEach(book => {
             html += `
-                <div class="book-card">
-                    <div class="book-title">${escapeHtml(book.title)}</div>
-                    <div class="book-author">${escapeHtml(book.author)}</div>
-                    <div class="book-category">${escapeHtml(book.category)}</div>
-                    <div class="status-badge ${isIssued ? 'issued' : ''}">${isIssued ? '✖ issued' : '✓ available'}</div>
-                    <div class="actions">
-                        <button class="issue-btn" data-id="${book.id}" data-action="issue" ${isIssued ? 'disabled' : ''}>issue</button>
-                        <button class="return-btn" data-id="${book.id}" data-action="return" ${!isIssued ? 'disabled' : ''}>return</button>
-                    </div>
+                <div class="borrowed-item">
+                    <span><i class="fas fa-book"></i> <span class="borrowed-title">${escapeHtml(book.title)}</span> by ${escapeHtml(book.author)}</span>
+                    <button class="return-borrowed-btn" data-bookid="${book.id}"><i class="fas fa-undo-alt"></i> RETURN</button>
                 </div>
             `;
-        }
-        booksGrid.innerHTML = html;
-
-        
-        document.querySelectorAll('.issue-btn').forEach(btn => {
-            if (!btn.disabled) {
-                btn.addEventListener('click', (e) => {
-                    const id = parseInt(btn.getAttribute('data-id'));
-                    issueBook(id);
-                });
-            }
         });
-        document.querySelectorAll('.return-btn').forEach(btn => {
-            if (!btn.disabled) {
-                btn.addEventListener('click', (e) => {
-                    const id = parseInt(btn.getAttribute('data-id'));
-                    returnBook(id);
-                });
-            }
-        });
-    }
-
-    function escapeHtml(str) {
-        return str.replace(/[&<>]/g, function(m) {
-            if (m === '&') return '&amp;';
-            if (m === '<') return '&lt;';
-            if (m === '>') return '&gt;';
-            return m;
-        });
-    }
-
-    function buildFilters() {
-        const categories = [...new Set(library.map(b => b.category))].sort();
-        let filterHtml = `<button class="filter-btn active" data-cat="ALL">ALL</button>`;
-        categories.forEach(cat => {
-            filterHtml += `<button class="filter-btn" data-cat="${cat}">${cat}</button>`;
-        });
-        filtersContainer.innerHTML = filterHtml;
-
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                activeCategory = btn.getAttribute('data-cat');
-                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                renderBooks();
+        html += `</div>`;
+        borrowedContainer.innerHTML = html;
+        document.querySelectorAll('.return-borrowed-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const bid = parseInt(btn.dataset.bookid);
+                returnBookForUser(bid);
             });
         });
     }
 
-
-    searchInput.addEventListener('input', (e) => {
-        searchKeyword = e.target.value;
-        renderBooks();
-    });
-
-    function init() {
-        buildFilters();
-        updateStats();
-        renderBooks();
-        addLog('library ready — issue & return books');
+    function renderBooksGrid() {
+        if (!gridContainer) return;
+        const filtered = getFilteredBooks();
+        if (filtered.length === 0) {
+            gridContainer.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:2rem; background:#1f1812; border:3px solid #d49c64; font-family:'Press Start 2P'; font-size:0.6rem;">📭 no books found</div>`;
+            return;
+        }
+        let html = '';
+        for (let book of filtered) {
+            const isIssuedGlobally = book.status === 'issued';
+            const borrowedByMe = currentUser && isBookBorrowedByUser(book.id);
+            const isDisabledForUser = (isIssuedGlobally && !borrowedByMe); // if issued by someone else, user can't issue again
+            const showIssueDisabled = isDisabledForUser || borrowedByMe;
+            const showReturnDisabled = !borrowedByMe;
+            const catIcon = getCategoryIcon(book.category);
+            html += `
+                <div class="pixel-card-boba">
+                    <div class="pixel-cover-text">
+                        <i class="fas ${catIcon} book-icon-large"></i>
+                        <div class="cover-title-preview">${escapeHtml(book.title.length > 25 ? book.title.slice(0,22)+'...' : book.title)}</div>
+                        <div class="cover-dummy-decoration">✦ ✎ ✦</div>
+                        <div class="pixel-status">${book.status === 'available' ? 'AVAIL' : (borrowedByMe ? 'BORROWED by YOU' : 'ISSUED')}</div>
+                    </div>
+                    <div class="pixel-info">
+                        <div class="pixel-title">${escapeHtml(book.title)}</div>
+                        <div class="pixel-author"><i class="fas fa-pen-fancy"></i> ${escapeHtml(book.author)}</div>
+                        <div class="pixel-category"><i class="fas ${catIcon}"></i> ${escapeHtml(book.category)}</div>
+                    </div>
+                    <div class="pixel-actions">
+                        <button class="btn-pixel-kawaii btn-issue-pix ${showIssueDisabled ? 'disabled' : ''}" data-id="${book.id}" ${showIssueDisabled ? 'disabled' : ''}><i class="fas fa-book-open"></i> ISSUE</button>
+                        <button class="btn-pixel-kawaii btn-return-pix ${!borrowedByMe ? 'disabled' : ''}" data-id="${book.id}" ${!borrowedByMe ? 'disabled' : ''}><i class="fas fa-undo-alt"></i> RETURN</button>
+                    </div>
+                </div>
+            `;
+        }
+        gridContainer.innerHTML = html;
+        document.querySelectorAll('.btn-issue-pix').forEach(btn => {
+            if (!btn.disabled) btn.addEventListener('click', () => { const id = parseInt(btn.dataset.id); issueBookForUser(id); });
+        });
+        document.querySelectorAll('.btn-return-pix').forEach(btn => {
+            if (!btn.disabled) btn.addEventListener('click', () => { const id = parseInt(btn.dataset.id); returnBookForUser(id); });
+        });
     }
 
-    init();
+    function rebuildCategoryChips() {
+        if (!catsContainer) return;
+        const catsSet = new Set(library.map(b => b.category));
+        const cats = Array.from(catsSet).sort();
+        let html = `<div class="pixel-chip-cute active" data-cat="ALL"><i class="fas fa-bubble"></i> ALL</div>`;
+        cats.forEach(cat => { html += `<div class="pixel-chip-cute" data-cat="${cat}"><i class="fas fa-heart"></i> ${cat}</div>`; });
+        catsContainer.innerHTML = html;
+        document.querySelectorAll('.pixel-chip-cute').forEach(chip => {
+            chip.addEventListener('click', () => {
+                activeCategory = chip.getAttribute('data-cat');
+                document.querySelectorAll('.pixel-chip-cute').forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                renderBooksGrid();
+            });
+        });
+    }
+
+    function adminAddBook(title, author, category) {
+        if (!currentUser || currentUser.role !== 'admin') return false;
+        if (!title.trim() || !author.trim()) { addPixelLog("title & author required", true); return false; }
+        const newBook = { id: nextBookId++, title: title.trim(), author: author.trim(), category: category.trim() || "General", status: "available" };
+        library.push(newBook);
+        updateStatsUI(); renderBooksGrid(); rebuildCategoryChips(); renderAdminBookList();
+        addPixelLog(` ADMIN: added "${newBook.title}"`, false);
+        return true;
+    }
+    function adminDeleteBook(bookId) {
+        if (!currentUser || currentUser.role !== 'admin') return;
+        const index = library.findIndex(b => b.id === bookId);
+        if (index === -1) return;
+        const removed = library[index];
+        if (removed.status === 'issued') { addPixelLog(`cannot delete issued book: ${removed.title}`, true); return; }
+        library.splice(index, 1);
+        updateStatsUI(); renderBooksGrid(); rebuildCategoryChips(); renderAdminBookList();
+        addPixelLog(` ADMIN deleted "${removed.title}"`, false);
+    }
+    function adminEditBook(bookId, newTitle, newAuthor, newCategory) {
+        if (!currentUser || currentUser.role !== 'admin') return;
+        const book = library.find(b => b.id === bookId);
+        if (!book) return;
+        if (newTitle?.trim()) book.title = newTitle.trim();
+        if (newAuthor?.trim()) book.author = newAuthor.trim();
+        if (newCategory?.trim()) book.category = newCategory.trim();
+        updateStatsUI(); renderBooksGrid(); rebuildCategoryChips(); renderAdminBookList();
+        addPixelLog(`✏️ ADMIN edited "${book.title}"`, false);
+    }
+    function renderAdminBookList() {
+        const container = document.getElementById('adminBookListContainer');
+        if (!container) return;
+        if (library.length === 0) { container.innerHTML = '<div class="admin-book-row">📭 No books</div>'; return; }
+        let html = '';
+        library.forEach(book => {
+            html += `<div class="admin-book-row"><div><strong>${escapeHtml(book.title)}</strong> by ${escapeHtml(book.author)} <span style="background:#37261d;">${escapeHtml(book.category)}</span> [${book.status}]</div>
+            <div><button class="edit-book-btn" data-id="${book.id}">EDIT</button> <button class="delete-book-btn" data-id="${book.id}" ${book.status === 'issued' ? 'disabled style="opacity:0.5;"' : ''}>DEL</button></div></div>`;
+        });
+        container.innerHTML = html;
+        document.querySelectorAll('.delete-book-btn').forEach(btn => { if(!btn.disabled) btn.addEventListener('click',()=>adminDeleteBook(parseInt(btn.dataset.id))); });
+        document.querySelectorAll('.edit-book-btn').forEach(btn => { btn.addEventListener('click',()=>{ const id=parseInt(btn.dataset.id); const b=library.find(x=>x.id===id); if(b){ adminEditBook(id, prompt("Title:",b.title), prompt("Author:",b.author), prompt("Category:",b.category)); } }); });
+    }
+
+    function renderFullLibrary() {
+        const isAdmin = currentUser?.role === 'admin';
+        const borrowPanelHtml = (!isAdmin && currentUser) ? `
+            <div class="borrowings-panel">
+                <div class="borrowings-header"><i class="fas fa-hand-peace"></i> 📚 MY BORROWINGS (books you took)</div>
+                <div id="borrowedBooksContainer" class="borrowed-list"></div>
+            </div>
+        ` : '';
+        const adminPanelHtml = isAdmin ? `
+            <div class="admin-dashboard">
+                <div class="admin-section-title"><i class="fas fa-crown"></i> ADMIN PANEL</div>
+                <div class="admin-form-row"><div class="admin-field"><label>📖 TITLE</label><input id="adminAddTitle"></div><div class="admin-field"><label>✍️ AUTHOR</label><input id="adminAddAuthor"></div><div class="admin-field"><label>🏷️ CATEGORY</label><input id="adminAddCategory"></div><button id="adminQuickAddBtn" class="admin-btn">+ ADD</button></div>
+                <div id="adminBookListContainer" class="book-management-list"></div>
+            </div>
+        ` : '';
+        const mainHtml = `
+            <div class="top-bar"><div class="user-greeting"><i class="fas ${isAdmin ? 'fa-crown' : 'fa-user'}"></i> ${currentUser?.username} (${currentUser?.role}) ${isAdmin ? ' ADMIN' : ''}</div><button id="logoutBtn" class="btn-logout"><i class="fas fa-door-open"></i> LOGOUT</button></div>
+            <div class="boba-pixel-header"><div class="pixel-title-box"><i class="fas fa-mug-hot"></i><h1>LIBRARY</h1><i class="fas fa-heart"></i></div><div class="pixel-sub">✦ ${isAdmin ? 'admin control' : 'issue & return — your borrowings below'} ✦</div></div>
+            <div class="pixel-search-area"><div class="pixel-search-box"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="> search"></div></div>
+            <div id="pixelCatsContainer" class="pixel-cats"></div>
+            ${borrowPanelHtml}
+            ${adminPanelHtml}
+            <div id="pixelBooksGrid" class="pixel-grid-boba"></div>
+            <div class="pixel-log-panel"><div class="log-panel-header"><h3><i class="fas fa-exchange-alt"></i> TRANSACTION LOG</h3><div class="pixel-stats-box"><div>📚 TOTAL <span id="totalCountPixel">0</span></div><div>📤 ISSUED <span id="issuedCountPixel">0</span></div><div>✅ AVAIL <span id="availCountPixel">0</span></div></div></div><div id="pixelLogList" class="pixel-log-list"><div class="log-line-pixel">✨ library ready, ${currentUser?.username}</div></div></div>
+        `;
+        document.getElementById('appRoot').innerHTML = mainHtml;
+        searchInput = document.getElementById('searchInput');
+        gridContainer = document.getElementById('pixelBooksGrid');
+        catsContainer = document.getElementById('pixelCatsContainer');
+        totalSpan = document.getElementById('totalCountPixel');
+        issuedSpan = document.getElementById('issuedCountPixel');
+        availSpan = document.getElementById('availCountPixel');
+        logContainer = document.getElementById('pixelLogList');
+        borrowedContainer = document.getElementById('borrowedBooksContainer');
+        if (searchInput) searchInput.addEventListener('input', (e) => { searchKeyword = e.target.value; renderBooksGrid(); });
+        rebuildCategoryChips();
+        updateStatsUI();
+        renderBooksGrid();
+        renderBorrowingsPanel();
+        if (isAdmin) { renderAdminBookList(); document.getElementById('adminQuickAddBtn')?.addEventListener('click',()=>{ const t=document.getElementById('adminAddTitle').value, a=document.getElementById('adminAddAuthor').value, c=document.getElementById('adminAddCategory').value||'General'; if(adminAddBook(t,a,c)){ document.getElementById('adminAddTitle').value=''; document.getElementById('adminAddAuthor').value=''; document.getElementById('adminAddCategory').value=''; } }); }
+        document.getElementById('logoutBtn')?.addEventListener('click', () => { currentUser = null; showLoginScreen(); });
+    }
+
+    function showLoginScreen() {
+        const loginHtml = `<div class="login-overlay"><div class="login-modal"><h2><i class="fas fa-key"></i> PIXEL LIBRARY</h2><div class="pixel-input-group"><label>USERNAME</label><input id="loginUsername" placeholder="any nickname"></div><div class="pixel-input-group"><label>PASSWORD</label><input type="password" id="loginPassword"></div><div class="login-buttons"><button id="userLoginBtn" class="btn-pixel-login">👤 USER LOGIN</button><button id="adminLoginBtn" class="btn-pixel-login"> ADMIN LOGIN</button></div><div id="loginErrorMsg" class="error-msg" style="display:none;"></div><div style="font-size:0.45rem;">demo: any user / user123 &nbsp;| admin / admin123</div></div></div>`;
+        document.getElementById('appRoot').innerHTML = loginHtml;
+        const doLogin = (role) => {
+            const username = document.getElementById('loginUsername').value.trim() || (role==='admin'?'Admin':'Reader');
+            const pwd = document.getElementById('loginPassword').value;
+            if(!pwd){ document.getElementById('loginErrorMsg').style.display='block'; document.getElementById('loginErrorMsg').innerText='> password required'; return; }
+            if(role==='user' && pwd==='user123'){ currentUser = { username, role:'user', borrowedBooks: [] }; library = seedBooks.map(b=>({...b})); nextBookId=23; renderFullLibrary(); }
+            else if(role==='admin' && pwd==='admin123'){ currentUser = { username, role:'admin' }; library = seedBooks.map(b=>({...b})); nextBookId=23; renderFullLibrary(); }
+            else { document.getElementById('loginErrorMsg').style.display='block'; document.getElementById('loginErrorMsg').innerText='> invalid password'; }
+        };
+        document.getElementById('userLoginBtn').onclick = () => doLogin('user');
+        document.getElementById('adminLoginBtn').onclick = () => doLogin('admin');
+    }
+    showLoginScreen();
 </script>
 </body>
 </html>
